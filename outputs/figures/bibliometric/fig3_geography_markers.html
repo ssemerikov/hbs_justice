@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_5d659e29335a55c92fcafe8e12a7e18c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="position: fixed; bottom: 50px; left: 50px; z-index: 1000;
+                    background-color: white; padding: 10px; border-radius: 5px;
+                    border: 2px solid grey;">
+            <p><strong>Publication Count</strong></p>
+            <p>Circle size indicates number of publications</p>
+        </div>
+        
+    
+            <div class="folium-map" id="map_5d659e29335a55c92fcafe8e12a7e18c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_5d659e29335a55c92fcafe8e12a7e18c = L.map(
+                "map_5d659e29335a55c92fcafe8e12a7e18c",
+                {
+                    center: [20.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d4b14d5deca0250cd7ed6462bd039f04 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d4b14d5deca0250cd7ed6462bd039f04.addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+            var circle_marker_9a0c1376823726d61819c950fba15ad8 = L.circleMarker(
+                [55.3781, -3.436],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 35.0, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_f7a701a3f7773d69e37bbb30b0408d31 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b423a0d86cf6c015771a68012fed3806 = $(`<div id="html_b423a0d86cf6c015771a68012fed3806" style="width: 100.0%; height: 100.0%;">United Kingdom: 149 publications</div>`)[0];
+                popup_f7a701a3f7773d69e37bbb30b0408d31.setContent(html_b423a0d86cf6c015771a68012fed3806);
+            
+        
+
+        circle_marker_9a0c1376823726d61819c950fba15ad8.bindPopup(popup_f7a701a3f7773d69e37bbb30b0408d31)
+        ;
+
+        
+    
+    
+            circle_marker_9a0c1376823726d61819c950fba15ad8.bindTooltip(
+                `<div>
+                     United Kingdom
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb535750b1d307e377dde8b7fe6f3632 = L.circleMarker(
+                [-30.5595, 22.9375],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 27.95302013422819, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_40c7074a14bfa995a648b0a5923c9742 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1fc348614277ca53f04190de8e3cb3ea = $(`<div id="html_1fc348614277ca53f04190de8e3cb3ea" style="width: 100.0%; height: 100.0%;">South Africa: 114 publications</div>`)[0];
+                popup_40c7074a14bfa995a648b0a5923c9742.setContent(html_1fc348614277ca53f04190de8e3cb3ea);
+            
+        
+
+        circle_marker_bb535750b1d307e377dde8b7fe6f3632.bindPopup(popup_40c7074a14bfa995a648b0a5923c9742)
+        ;
+
+        
+    
+    
+            circle_marker_bb535750b1d307e377dde8b7fe6f3632.bindTooltip(
+                `<div>
+                     South Africa
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f754013094ecc3d485617db080a2f2f = L.circleMarker(
+                [35.8617, 104.1954],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.946308724832218, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_5752868dc146d73dd35f842a9fdaa971 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a2b603d1a38af08b4adefae9931b365c = $(`<div id="html_a2b603d1a38af08b4adefae9931b365c" style="width: 100.0%; height: 100.0%;">China: 109 publications</div>`)[0];
+                popup_5752868dc146d73dd35f842a9fdaa971.setContent(html_a2b603d1a38af08b4adefae9931b365c);
+            
+        
+
+        circle_marker_5f754013094ecc3d485617db080a2f2f.bindPopup(popup_5752868dc146d73dd35f842a9fdaa971)
+        ;
+
+        
+    
+    
+            circle_marker_5f754013094ecc3d485617db080a2f2f.bindTooltip(
+                `<div>
+                     China
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf2cf1d50d70599c83bbe6c7916104cc = L.circleMarker(
+                [56.1304, -106.3468],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 25.738255033557046, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_67501dd8006081b336e212c1580375f1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_59a6619c4ad8e266d66a9df512ac7077 = $(`<div id="html_59a6619c4ad8e266d66a9df512ac7077" style="width: 100.0%; height: 100.0%;">Canada: 103 publications</div>`)[0];
+                popup_67501dd8006081b336e212c1580375f1.setContent(html_59a6619c4ad8e266d66a9df512ac7077);
+            
+        
+
+        circle_marker_bf2cf1d50d70599c83bbe6c7916104cc.bindPopup(popup_67501dd8006081b336e212c1580375f1)
+        ;
+
+        
+    
+    
+            circle_marker_bf2cf1d50d70599c83bbe6c7916104cc.bindTooltip(
+                `<div>
+                     Canada
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6aa5f1f21b59285a9eb1606eac607c8a = L.circleMarker(
+                [-25.2744, 133.7751],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 24.328859060402685, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_932db162397fff937c859e6d0ee38ffb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_75bae574a3518e32100216ba10790fbd = $(`<div id="html_75bae574a3518e32100216ba10790fbd" style="width: 100.0%; height: 100.0%;">Australia: 96 publications</div>`)[0];
+                popup_932db162397fff937c859e6d0ee38ffb.setContent(html_75bae574a3518e32100216ba10790fbd);
+            
+        
+
+        circle_marker_6aa5f1f21b59285a9eb1606eac607c8a.bindPopup(popup_932db162397fff937c859e6d0ee38ffb)
+        ;
+
+        
+    
+    
+            circle_marker_6aa5f1f21b59285a9eb1606eac607c8a.bindTooltip(
+                `<div>
+                     Australia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f05e5e889dc64ffc8192da45d36a71d8 = L.circleMarker(
+                [40.4637, -3.7492],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 24.328859060402685, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_81a012fd87947dc37c9023f8f765d37c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8abf316363511c93424080a6d54d9f53 = $(`<div id="html_8abf316363511c93424080a6d54d9f53" style="width: 100.0%; height: 100.0%;">Spain: 96 publications</div>`)[0];
+                popup_81a012fd87947dc37c9023f8f765d37c.setContent(html_8abf316363511c93424080a6d54d9f53);
+            
+        
+
+        circle_marker_f05e5e889dc64ffc8192da45d36a71d8.bindPopup(popup_81a012fd87947dc37c9023f8f765d37c)
+        ;
+
+        
+    
+    
+            circle_marker_f05e5e889dc64ffc8192da45d36a71d8.bindTooltip(
+                `<div>
+                     Spain
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab344c98316e344189543b6f32738ac5 = L.circleMarker(
+                [60.1282, 18.6435],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.859060402684564, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_bbb8c8425a0af6cec404ba02830c4492 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4f24706f9e3d7aef61132ee2da116b1e = $(`<div id="html_4f24706f9e3d7aef61132ee2da116b1e" style="width: 100.0%; height: 100.0%;">Sweden: 44 publications</div>`)[0];
+                popup_bbb8c8425a0af6cec404ba02830c4492.setContent(html_4f24706f9e3d7aef61132ee2da116b1e);
+            
+        
+
+        circle_marker_ab344c98316e344189543b6f32738ac5.bindPopup(popup_bbb8c8425a0af6cec404ba02830c4492)
+        ;
+
+        
+    
+    
+            circle_marker_ab344c98316e344189543b6f32738ac5.bindTooltip(
+                `<div>
+                     Sweden
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_55a9bb5428bcd959037adc253b1f5e22 = L.circleMarker(
+                [60.472, 8.4689],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.449664429530202, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_4d4c47bcaf61b942fbb6e13cd8d7c070 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d0af9d8599054e2fbce2c69f97cce403 = $(`<div id="html_d0af9d8599054e2fbce2c69f97cce403" style="width: 100.0%; height: 100.0%;">Norway: 37 publications</div>`)[0];
+                popup_4d4c47bcaf61b942fbb6e13cd8d7c070.setContent(html_d0af9d8599054e2fbce2c69f97cce403);
+            
+        
+
+        circle_marker_55a9bb5428bcd959037adc253b1f5e22.bindPopup(popup_4d4c47bcaf61b942fbb6e13cd8d7c070)
+        ;
+
+        
+    
+    
+            circle_marker_55a9bb5428bcd959037adc253b1f5e22.bindTooltip(
+                `<div>
+                     Norway
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_02afeddacb2c275b32cbea1e52d62390 = L.circleMarker(
+                [50.5039, 4.4699],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.248322147651006, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_c86e25f09aae7c1273955200a5c175b3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2ebe941dc17444c58993da2fff1a95e1 = $(`<div id="html_2ebe941dc17444c58993da2fff1a95e1" style="width: 100.0%; height: 100.0%;">Belgium: 36 publications</div>`)[0];
+                popup_c86e25f09aae7c1273955200a5c175b3.setContent(html_2ebe941dc17444c58993da2fff1a95e1);
+            
+        
+
+        circle_marker_02afeddacb2c275b32cbea1e52d62390.bindPopup(popup_c86e25f09aae7c1273955200a5c175b3)
+        ;
+
+        
+    
+    
+            circle_marker_02afeddacb2c275b32cbea1e52d62390.bindTooltip(
+                `<div>
+                     Belgium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5bad85bc7b71b77f0d507b515508161a = L.circleMarker(
+                [46.2276, 2.2137],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.644295302013424, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_5468863288be42d21d559a23f994bdc9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_40db2fcf30cec33295c32337ff663626 = $(`<div id="html_40db2fcf30cec33295c32337ff663626" style="width: 100.0%; height: 100.0%;">France: 33 publications</div>`)[0];
+                popup_5468863288be42d21d559a23f994bdc9.setContent(html_40db2fcf30cec33295c32337ff663626);
+            
+        
+
+        circle_marker_5bad85bc7b71b77f0d507b515508161a.bindPopup(popup_5468863288be42d21d559a23f994bdc9)
+        ;
+
+        
+    
+    
+            circle_marker_5bad85bc7b71b77f0d507b515508161a.bindTooltip(
+                `<div>
+                     France
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_364024686fe887cd97b7d82dd94bb31a = L.circleMarker(
+                [51.1657, 10.4515],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.442953020134228, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_fc9e7a75a1aed706c373baccd5ebcca4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fb0ae80e8b74610109104611ea58746e = $(`<div id="html_fb0ae80e8b74610109104611ea58746e" style="width: 100.0%; height: 100.0%;">Germany: 32 publications</div>`)[0];
+                popup_fc9e7a75a1aed706c373baccd5ebcca4.setContent(html_fb0ae80e8b74610109104611ea58746e);
+            
+        
+
+        circle_marker_364024686fe887cd97b7d82dd94bb31a.bindPopup(popup_fc9e7a75a1aed706c373baccd5ebcca4)
+        ;
+
+        
+    
+    
+            circle_marker_364024686fe887cd97b7d82dd94bb31a.bindTooltip(
+                `<div>
+                     Germany
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f86dd23d93696c8898be43b5fad0c69c = L.circleMarker(
+                [-14.235, -51.9253],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.241610738255034, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_ef6e6e6414d54f65c6103402b24cbb3b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_04edab574f7a8015310299ed9fd1cb8a = $(`<div id="html_04edab574f7a8015310299ed9fd1cb8a" style="width: 100.0%; height: 100.0%;">Brazil: 31 publications</div>`)[0];
+                popup_ef6e6e6414d54f65c6103402b24cbb3b.setContent(html_04edab574f7a8015310299ed9fd1cb8a);
+            
+        
+
+        circle_marker_f86dd23d93696c8898be43b5fad0c69c.bindPopup(popup_ef6e6e6414d54f65c6103402b24cbb3b)
+        ;
+
+        
+    
+    
+            circle_marker_f86dd23d93696c8898be43b5fad0c69c.bindTooltip(
+                `<div>
+                     Brazil
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4240de773668ba066f85f9ebca921b73 = L.circleMarker(
+                [61.524, 105.3188],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.241610738255034, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_741938b20107f44e805fef17ec64099d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c8dd73723a57e0893d877cbbbc85a652 = $(`<div id="html_c8dd73723a57e0893d877cbbbc85a652" style="width: 100.0%; height: 100.0%;">Russia: 31 publications</div>`)[0];
+                popup_741938b20107f44e805fef17ec64099d.setContent(html_c8dd73723a57e0893d877cbbbc85a652);
+            
+        
+
+        circle_marker_4240de773668ba066f85f9ebca921b73.bindPopup(popup_741938b20107f44e805fef17ec64099d)
+        ;
+
+        
+    
+    
+            circle_marker_4240de773668ba066f85f9ebca921b73.bindTooltip(
+                `<div>
+                     Russia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3994f7688f37588afba8e6e4a6ae8886 = L.circleMarker(
+                [61.9241, 25.7482],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.040268456375838, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_a47067c9eac5904f945578ff3a3da34d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6154d81db9262134a4381d07981aabd8 = $(`<div id="html_6154d81db9262134a4381d07981aabd8" style="width: 100.0%; height: 100.0%;">Finland: 30 publications</div>`)[0];
+                popup_a47067c9eac5904f945578ff3a3da34d.setContent(html_6154d81db9262134a4381d07981aabd8);
+            
+        
+
+        circle_marker_3994f7688f37588afba8e6e4a6ae8886.bindPopup(popup_a47067c9eac5904f945578ff3a3da34d)
+        ;
+
+        
+    
+    
+            circle_marker_3994f7688f37588afba8e6e4a6ae8886.bindTooltip(
+                `<div>
+                     Finland
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f84cf79627a6197e54ea04ec58c3947f = L.circleMarker(
+                [41.8719, 12.5674],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.234899328859061, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_bccd01bf9d5a2ba65fafb494ec971485 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_660ce2748efff4db799ea7de10beafac = $(`<div id="html_660ce2748efff4db799ea7de10beafac" style="width: 100.0%; height: 100.0%;">Italy: 26 publications</div>`)[0];
+                popup_bccd01bf9d5a2ba65fafb494ec971485.setContent(html_660ce2748efff4db799ea7de10beafac);
+            
+        
+
+        circle_marker_f84cf79627a6197e54ea04ec58c3947f.bindPopup(popup_bccd01bf9d5a2ba65fafb494ec971485)
+        ;
+
+        
+    
+    
+            circle_marker_f84cf79627a6197e54ea04ec58c3947f.bindTooltip(
+                `<div>
+                     Italy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_73907dbac57c8fd931b52725fa521ff1 = L.circleMarker(
+                [46.8182, 8.2275],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.624161073825503, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_2319bd2f3cdf2fcb57c6bc8cf3174fd0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_76c55562fbc76b36f66ff32eff0d83a7 = $(`<div id="html_76c55562fbc76b36f66ff32eff0d83a7" style="width: 100.0%; height: 100.0%;">Switzerland: 18 publications</div>`)[0];
+                popup_2319bd2f3cdf2fcb57c6bc8cf3174fd0.setContent(html_76c55562fbc76b36f66ff32eff0d83a7);
+            
+        
+
+        circle_marker_73907dbac57c8fd931b52725fa521ff1.bindPopup(popup_2319bd2f3cdf2fcb57c6bc8cf3174fd0)
+        ;
+
+        
+    
+    
+            circle_marker_73907dbac57c8fd931b52725fa521ff1.bindTooltip(
+                `<div>
+                     Switzerland
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dab2f10876f500df22883eac5039ac75 = L.circleMarker(
+                [52.1326, 5.2913],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.422818791946309, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_d51ca87abacb18e0006c48cb83a543c6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_01629b3c851096a96490bfd4e61dbf43 = $(`<div id="html_01629b3c851096a96490bfd4e61dbf43" style="width: 100.0%; height: 100.0%;">Netherlands: 17 publications</div>`)[0];
+                popup_d51ca87abacb18e0006c48cb83a543c6.setContent(html_01629b3c851096a96490bfd4e61dbf43);
+            
+        
+
+        circle_marker_dab2f10876f500df22883eac5039ac75.bindPopup(popup_d51ca87abacb18e0006c48cb83a543c6)
+        ;
+
+        
+    
+    
+            circle_marker_dab2f10876f500df22883eac5039ac75.bindTooltip(
+                `<div>
+                     Netherlands
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_60240fad377ab645fe916f4325ab7957 = L.circleMarker(
+                [4.5709, -74.2973],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.422818791946309, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_8f97929f39044df20a27019e9ab6ec77 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_84e8de8216022d404cf8ea4c649c7e56 = $(`<div id="html_84e8de8216022d404cf8ea4c649c7e56" style="width: 100.0%; height: 100.0%;">Colombia: 17 publications</div>`)[0];
+                popup_8f97929f39044df20a27019e9ab6ec77.setContent(html_84e8de8216022d404cf8ea4c649c7e56);
+            
+        
+
+        circle_marker_60240fad377ab645fe916f4325ab7957.bindPopup(popup_8f97929f39044df20a27019e9ab6ec77)
+        ;
+
+        
+    
+    
+            circle_marker_60240fad377ab645fe916f4325ab7957.bindTooltip(
+                `<div>
+                     Colombia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf2015d103f451852cde109c1cf4dd02 = L.circleMarker(
+                [30.3753, 69.3451],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.020134228187919, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_4e990b318b1d99c7b1a43ec649ae8541 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_79d6cdb5d62573e9eebaea6c4367e2ff = $(`<div id="html_79d6cdb5d62573e9eebaea6c4367e2ff" style="width: 100.0%; height: 100.0%;">Pakistan: 15 publications</div>`)[0];
+                popup_4e990b318b1d99c7b1a43ec649ae8541.setContent(html_79d6cdb5d62573e9eebaea6c4367e2ff);
+            
+        
+
+        circle_marker_cf2015d103f451852cde109c1cf4dd02.bindPopup(popup_4e990b318b1d99c7b1a43ec649ae8541)
+        ;
+
+        
+    
+    
+            circle_marker_cf2015d103f451852cde109c1cf4dd02.bindTooltip(
+                `<div>
+                     Pakistan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c054b129bddcd77284b3ec1fc39e1f6e = L.circleMarker(
+                [39.3999, -8.2245],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.818791946308725, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_fa99f9a681b0811e6570b36613ffd6a5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_458a3b1a98533889cbd3c305c9e17d05 = $(`<div id="html_458a3b1a98533889cbd3c305c9e17d05" style="width: 100.0%; height: 100.0%;">Portugal: 14 publications</div>`)[0];
+                popup_fa99f9a681b0811e6570b36613ffd6a5.setContent(html_458a3b1a98533889cbd3c305c9e17d05);
+            
+        
+
+        circle_marker_c054b129bddcd77284b3ec1fc39e1f6e.bindPopup(popup_fa99f9a681b0811e6570b36613ffd6a5)
+        ;
+
+        
+    
+    
+            circle_marker_c054b129bddcd77284b3ec1fc39e1f6e.bindTooltip(
+                `<div>
+                     Portugal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ee5f251e001c26791ef757e75162ffa = L.circleMarker(
+                [4.2105, 101.9758],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.818791946308725, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_1106c2164cd00e660bf1f9c501acf356 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2024d419b30325b4ea5da53b78b552a9 = $(`<div id="html_2024d419b30325b4ea5da53b78b552a9" style="width: 100.0%; height: 100.0%;">Malaysia: 14 publications</div>`)[0];
+                popup_1106c2164cd00e660bf1f9c501acf356.setContent(html_2024d419b30325b4ea5da53b78b552a9);
+            
+        
+
+        circle_marker_3ee5f251e001c26791ef757e75162ffa.bindPopup(popup_1106c2164cd00e660bf1f9c501acf356)
+        ;
+
+        
+    
+    
+            circle_marker_3ee5f251e001c26791ef757e75162ffa.bindTooltip(
+                `<div>
+                     Malaysia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f20282f114b4839dbd2092a226af1c11 = L.circleMarker(
+                [15.87, 100.9925],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.818791946308725, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_3e32446afdbaf46a8a91db1a97de9e94 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_74d52acc0954c206f598069881168582 = $(`<div id="html_74d52acc0954c206f598069881168582" style="width: 100.0%; height: 100.0%;">Thailand: 14 publications</div>`)[0];
+                popup_3e32446afdbaf46a8a91db1a97de9e94.setContent(html_74d52acc0954c206f598069881168582);
+            
+        
+
+        circle_marker_f20282f114b4839dbd2092a226af1c11.bindPopup(popup_3e32446afdbaf46a8a91db1a97de9e94)
+        ;
+
+        
+    
+    
+            circle_marker_f20282f114b4839dbd2092a226af1c11.bindTooltip(
+                `<div>
+                     Thailand
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_30f5290701c23eab4c482eb7797a7ebf = L.circleMarker(
+                [47.5162, 14.5501],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.818791946308725, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_cda1fc4d005bd24b9eb77df58517107a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_04e6cabaca0e4e195ca3110d8dfcc333 = $(`<div id="html_04e6cabaca0e4e195ca3110d8dfcc333" style="width: 100.0%; height: 100.0%;">Austria: 14 publications</div>`)[0];
+                popup_cda1fc4d005bd24b9eb77df58517107a.setContent(html_04e6cabaca0e4e195ca3110d8dfcc333);
+            
+        
+
+        circle_marker_30f5290701c23eab4c482eb7797a7ebf.bindPopup(popup_cda1fc4d005bd24b9eb77df58517107a)
+        ;
+
+        
+    
+    
+            circle_marker_30f5290701c23eab4c482eb7797a7ebf.bindTooltip(
+                `<div>
+                     Austria
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34c52a9714dc5e843edf370437b58a3e = L.circleMarker(
+                [56.2639, 9.5018],
+                {"bubblingMouseEvents": true, "color": "#3186cc", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3186cc", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.818791946308725, "stroke": true, "weight": 3}
+            ).addTo(map_5d659e29335a55c92fcafe8e12a7e18c);
+        
+    
+        var popup_44b0caa42d8a8cde39218843973db587 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_64b8ad0201a59a7e60f158df3a734855 = $(`<div id="html_64b8ad0201a59a7e60f158df3a734855" style="width: 100.0%; height: 100.0%;">Denmark: 14 publications</div>`)[0];
+                popup_44b0caa42d8a8cde39218843973db587.setContent(html_64b8ad0201a59a7e60f158df3a734855);
+            
+        
+
+        circle_marker_34c52a9714dc5e843edf370437b58a3e.bindPopup(popup_44b0caa42d8a8cde39218843973db587)
+        ;
+
+        
+    
+    
+            circle_marker_34c52a9714dc5e843edf370437b58a3e.bindTooltip(
+                `<div>
+                     Denmark
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

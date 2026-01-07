@@ -1,0 +1,60 @@
+# Pipeline Configuration for Bibliometric Analysis
+# Multilingual Repertoires and Linguistic Justice in Education
+
+data:
+  wos_files:
+    - data/WoS_MultilingualJustice_Education_20250612_batch1.txt
+    - data/WoS_MultilingualJustice_Education_20250612_batch2.txt
+    - data/WoS_MultilingualJustice_Education_20250612_batch3.txt
+    - data/WoS_MultilingualJustice_Education_20250612_batch4.txt
+  bibtex_files:
+    - data/savedrecs-1.bib
+    - data/savedrecs-2.bib
+
+analysis:
+  min_keyword_freq: 5
+  min_cocitation: 3
+  min_coauthorship: 1
+  lda_topics_range: [5, 20]
+  time_periods: 3
+  random_seed: 42
+
+networks:
+  coauthorship:
+    min_collaborations: 1
+    max_nodes: 500
+  keywords:
+    min_frequency: 5
+    min_cooccurrence: 3
+  cocitation:
+    min_citations: 3
+    max_references: 1000
+
+nlp:
+  spacy_model: en_core_web_sm
+  embedding_size: 100
+  window_size: 5
+  min_word_count: 5
+  kwic_context_size: 50
+  key_terms:
+    - justice
+    - equity
+    - translanguaging
+    - repertoire
+    - policy
+    - practice
+    - multilingual
+    - bilingual
+
+output:
+  base_dir: outputs
+  figure_dpi: 300
+  figure_format: png
+
+paper:
+  title: "Mapping the Research Landscape of Multilingual Repertoires and Linguistic Justice in Education: A Systematic Bibliometric Analysis (2000-2025)"
+  target_journal: "Review of Educational Research"
+  authors:
+    - name: "[Author Name]"
+      affiliation: "[Institution]"
+      email: "[email]"

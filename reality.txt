@@ -1,0 +1,22 @@
+I used search string (Combined Comprehensive Search):
+
+TS=((("multilingual* repertoire*" OR "linguistic repertoire*" OR "plurilingual*" OR "translanguag*" OR "heterogloss*" OR "polylingual*" OR "metrolingual*") AND ("justice" OR "equity" OR "rights" OR "equality" OR "policy" OR "policies") AND ("education*" OR "school*" OR "classroom*" OR "pedagog*" OR "academi*" OR "university" OR "curricul*")) 
+OR 
+(("linguistic justice" OR "language justice" OR "epistemic justice") AND ("multilingual*" OR "bilingual*" OR "plurilingual*") AND ("education*" OR "school*" OR "learning" OR "teaching")) 
+OR 
+(("language policy" OR "multilingual policy" OR "education* language policy") AND ("practice*" OR "implementation" OR "enactment") AND ("justice" OR "equity" OR "repertoire*" OR "diversity")))
+
+On January 4, 2026, 1556 results from Web of Science Core Collection for this query
+
+Bibliography:
+
+savedrecs-1.bib 
+savedrecs-2.bib
+
+Exported files:
+
+WoS_MultilingualJustice_Education_20250612_batch1.txt
+WoS_MultilingualJustice_Education_20250612_batch2.txt
+WoS_MultilingualJustice_Education_20250612_batch3.txt
+WoS_MultilingualJustice_Education_20250612_batch4.txt
+

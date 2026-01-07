@@ -1,0 +1,70 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,fit,backgrounds}
+
+\begin{document}
+\begin{tikzpicture}[
+    concept/.style={circle, draw=black, thick, minimum size=3.5cm, text width=2.8cm, align=center, font=\small\bfseries},
+    operationalize/.style={rectangle, draw=gray, rounded corners, minimum width=3.2cm, minimum height=1.2cm, text width=3.2cm, align=center, font=\scriptsize},
+    arrow/.style={->, thick, >=stealth},
+    doublearrow/.style={<->, thick, >=stealth}
+]
+
+% Main concepts
+\node[concept, fill=blue!20] (repertoires) at (0,0) {Multilingual\\Repertoires};
+\node[concept, fill=green!20] (justice) at (6,0) {Linguistic\\Justice};
+\node[concept, fill=orange!20] (policy) at (3,-5) {Educational\\Policy \&\\Practice};
+
+% Connections between concepts
+\draw[doublearrow, blue!60] (repertoires) -- (justice) node[midway, above, font=\footnotesize\itshape] {Recognition \& Legitimacy};
+\draw[doublearrow, orange!60] (repertoires) -- (policy) node[midway, left, font=\footnotesize\itshape, text width=2cm, align=center] {Pedagogical\\Enactment};
+\draw[doublearrow, green!60] (justice) -- (policy) node[midway, right, font=\footnotesize\itshape, text width=2cm, align=center] {Policy\\Implementation};
+
+% Central intersection label
+\node[font=\small\itshape, text=gray] at (3,-1.8) {Research Nexus};
+
+% Operationalization boxes
+\node[operationalize, fill=blue!10, below=0.8cm of repertoires] (op1) {
+    \textbf{Keywords:}\\
+    translanguaging,\\
+    plurilingual*, repertoire*\\
+    \textbf{Topics:} T4, T6
+};
+
+\node[operationalize, fill=green!10, below=0.8cm of justice] (op2) {
+    \textbf{Keywords:}\\
+    justice, equity, rights\\
+    \textbf{Topics:} Emerging\\
+    \textbf{Bursts:} social justice
+};
+
+\node[operationalize, fill=orange!10, below=0.8cm of policy] (op3) {
+    \textbf{Keywords:}\\
+    policy, practice, classroom\\
+    \textbf{Topics:} T1 vs T4/T6\\
+    \textbf{Gap analysis}
+};
+
+% Connect operationalization boxes
+\draw[dotted, gray, thick] (repertoires) -- (op1);
+\draw[dotted, gray, thick] (justice) -- (op2);
+\draw[dotted, gray, thick] (policy) -- (op3);
+
+% Justice dimensions (small nodes on the right)
+\node[rectangle, draw, rounded corners, fill=green!5, font=\tiny, text width=1.8cm, align=center] (dist) at (9, 1) {Distributive\\(resources, access)};
+\node[rectangle, draw, rounded corners, fill=green!5, font=\tiny, text width=1.8cm, align=center] (recog) at (9, 0) {Recognition\\(identity, legitimacy)};
+\node[rectangle, draw, rounded corners, fill=green!5, font=\tiny, text width=1.8cm, align=center] (proc) at (9, -1) {Procedural\\(participation)};
+\node[rectangle, draw, rounded corners, fill=green!5, font=\tiny, text width=1.8cm, align=center] (epist) at (9, -2) {Epistemic\\(knowledge)};
+
+% Connect justice dimensions
+\draw[gray, thin] (justice.east) -- (dist.west);
+\draw[gray, thin] (justice.east) -- (recog.west);
+\draw[gray, thin] (justice.east) -- (proc.west);
+\draw[gray, thin] (justice.east) -- (epist.west);
+
+% Title
+\node[font=\large\bfseries] at (3,3) {Analytical Framework};
+\node[font=\small\itshape, text=gray] at (3,2.4) {Mapping Multilingual Repertoires, Justice, and Education};
+
+\end{tikzpicture}
+\end{document}

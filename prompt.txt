@@ -1,0 +1,380 @@
+# Research Support: Multilingual Repertoires and Linguistic Justice
+
+## Part 1: Web of Science Search Strings
+
+### Primary Search String (Comprehensive)
+
+```
+TS=(("multilingual* repertoire*" OR "linguistic repertoire*" OR "plurilingual*" OR "translanguag*" OR "language repertoire*" OR "polylingual*" OR "heterogloss*") 
+AND 
+("linguistic justice" OR "language justice" OR "language rights" OR "linguistic rights" OR "language equity" OR "linguistic equality" OR "language equality" OR "linguistic human rights" OR "language access") 
+AND 
+("education*" OR "school*" OR "classroom*" OR "pedagog*" OR "curricul*" OR "teacher*" OR "student*" OR "learning" OR "teaching" OR "literacy" OR "academic"))
+```
+
+### Alternative Modular Searches
+
+**Search A: Policy-Practice Nexus in Education**
+```
+TS=(("language policy" OR "linguistic policy" OR "education* policy" OR "multilingual policy") 
+AND 
+("practice*" OR "implementation" OR "classroom" OR "school-based" OR "practitioner*") 
+AND 
+("multilingual*" OR "plurilingual*" OR "linguistic diversity" OR "language diversity"))
+```
+
+**Search B: Justice-Focused Educational Linguistics**
+```
+TS=(("linguistic justice" OR "language justice" OR "epistemic justice" OR "social justice") 
+AND 
+("multilingual* education" OR "language education" OR "bilingual education" OR "heritage language" OR "minority language") 
+AND 
+("policy" OR "practice" OR "curriculum" OR "pedagogy"))
+```
+
+**Search C: Repertoire Studies in Education**
+```
+TS=(("language repertoire*" OR "linguistic repertoire*" OR "communicative repertoire*" OR "semiotic repertoire*") 
+AND 
+("school*" OR "education*" OR "classroom*" OR "academic" OR "university" OR "higher education") 
+AND 
+("policy" OR "justice" OR "equity" OR "rights" OR "access"))
+```
+
+**Search D: Translanguaging and Policy**
+```
+TS=(("translanguag*" OR "trans-languag*" OR "code-switch*" OR "code-mesh*" OR "flexible bilingual*") 
+AND 
+("policy" OR "policies" OR "governance" OR "institutional" OR "reform") 
+AND 
+("justice" OR "equity" OR "rights" OR "equality" OR "democratic"))
+```
+
+### Combined Comprehensive Search
+
+```
+TS=((("multilingual* repertoire*" OR "linguistic repertoire*" OR "plurilingual*" OR "translanguag*" OR "heterogloss*" OR "polylingual*" OR "metrolingual*") AND ("justice" OR "equity" OR "rights" OR "equality" OR "policy" OR "policies") AND ("education*" OR "school*" OR "classroom*" OR "pedagog*" OR "academi*" OR "university" OR "curricul*")) 
+OR 
+(("linguistic justice" OR "language justice" OR "epistemic justice") AND ("multilingual*" OR "bilingual*" OR "plurilingual*") AND ("education*" OR "school*" OR "learning" OR "teaching")) 
+OR 
+(("language policy" OR "multilingual policy" OR "education* language policy") AND ("practice*" OR "implementation" OR "enactment") AND ("justice" OR "equity" OR "repertoire*" OR "diversity")))
+```
+
+### Refinement Filters to Apply in WoS Interface
+
+| Filter Category | Recommended Values |
+|----------------|-------------------|
+| **Document Types** | Article, Review Article, Book Chapter, Proceedings Paper |
+| **Languages** | English (or add others relevant to your research) |
+| **Timespan** | 2000-2025 (adjustable based on needs) |
+| **WoS Categories** | Education & Educational Research; Linguistics; Language & Linguistics; Sociology; Anthropology; Communication; Area Studies |
+| **Research Areas** | Education Educational Research; Linguistics; Sociology; Social Sciences Other Topics |
+
+---
+
+## Part 2: Exporting Data from Web of Science
+
+### Step-by-Step Export Process
+
+```
+1. RUN YOUR SEARCH
+   └── Execute search string in Web of Science Core Collection
+
+2. SELECT RECORDS
+   ├── Option A: Select all records (checkbox at top)
+   └── Option B: Select specific records manually
+
+3. CLICK "EXPORT" BUTTON
+   └── Located above the results list
+
+4. CHOOSE EXPORT DESTINATION
+   ├── For bibliometric analysis: "Plain text file" or "Tab delimited file"
+   ├── For reference managers: "BibTeX" or "RIS"
+   └── For spreadsheet work: "Excel" or "Tab delimited"
+
+5. SELECT RECORD CONTENT
+   ├── "Full Record" — basic metadata
+   └── "Full Record and Cited References" — RECOMMENDED for comprehensive analysis
+
+6. SELECT FIELDS (for Plain Text/Tab delimited)
+   └── Choose "Full Record and Cited References" to include:
+       • Authors, Title, Source, Abstract
+       • Keywords (Author + KeyWords Plus)
+       • Cited References
+       • Times Cited, DOI, Addresses
+       • Funding Information, Categories
+```
+
+### Export Limitations and Workarounds
+
+| Export Format | Record Limit | Workaround for Large Datasets |
+|--------------|--------------|-------------------------------|
+| Plain Text | 500 per export | Export in batches (1-500, 501-1000, etc.) |
+| BibTeX | 500 per export | Merge files post-export |
+| Excel | 1000 per export | Combine spreadsheets |
+| Tab delimited | 500 per export | Concatenate text files |
+
+### Recommended Export Configuration for DH Analysis
+
+```
+Format: Plain Text File (.txt)
+Record Content: Full Record and Cited References
+
+Fields to include:
+- AU (Authors)
+- TI (Title)
+- SO (Source/Journal)
+- AB (Abstract)
+- DE (Author Keywords)
+- ID (Keywords Plus)
+- CR (Cited References)
+- NR (Number of Cited References)
+- TC (Times Cited)
+- PY (Publication Year)
+- DT (Document Type)
+- LA (Language)
+- C1 (Author Addresses)
+- RP (Reprint Address)
+- FU (Funding Agency)
+- WC (Web of Science Categories)
+- SC (Research Areas)
+- DI (DOI)
+```
+
+### File Naming Convention
+
+```
+WoS_MultilingualJustice_Education_YYYYMMDD_batch[N].txt
+
+Example:
+WoS_MultilingualJustice_Education_20250612_batch1.txt
+WoS_MultilingualJustice_Education_20250612_batch2.txt
+```
+
+---
+
+## Part 3: Claude Code Prompt for Digital Humanities Analysis
+
+### Comprehensive Analysis Prompt
+
+```markdown
+# Project: Bibliometric and Text Analysis of Multilingual Repertoires and Linguistic Justice in Education
+
+## Data Location
+I have Web of Science export files in plain text format located in: `./data/wos_exports/`
+The files follow WoS tagged format (AU, TI, AB, DE, CR, etc.)
+
+## Analysis Requirements
+
+Please create a comprehensive Python-based digital humanities analysis pipeline with the following components:
+
+### 1. DATA PROCESSING
+- Parse all WoS plain text files and merge into unified dataset
+- Clean and normalize author names, institutions, and keywords
+- Handle duplicates and missing data
+- Create structured DataFrame with all relevant fields
+- Export clean dataset to CSV and JSON formats
+
+### 2. BIBLIOMETRIC ANALYSIS
+- **Publication trends**: Annual publication count, growth rate visualization
+- **Source analysis**: Top journals, Bradford's Law zones
+- **Author productivity**: Lotka's Law, h-index calculations, most prolific authors
+- **Geographic distribution**: Country/institution mapping, international collaboration networks
+- **Citation analysis**: Most cited papers, citation distribution, citation trends over time
+
+### 3. NETWORK ANALYSIS
+Create interactive network visualizations using pyvis or networkx:
+- **Co-authorship network**: Author collaboration patterns, identify clusters and key bridging authors
+- **Keyword co-occurrence network**: Identify thematic clusters in author keywords and KeyWords Plus
+- **Bibliographic coupling network**: Papers sharing references
+- **Co-citation network**: Frequently co-cited references (intellectual base)
+- **Institution collaboration network**: Inter-institutional and international partnerships
+
+For each network, calculate:
+- Degree centrality, betweenness centrality, eigenvector centrality
+- Community detection (Louvain algorithm)
+- Network density and clustering coefficient
+
+### 4. TOPIC MODELING
+- Apply LDA (Latent Dirichlet Allocation) on abstracts
+- Determine optimal number of topics using coherence scores
+- Visualize topics with pyLDAvis
+- Track topic evolution over time (dynamic topic modeling if sufficient data)
+- Create topic-document matrix for further analysis
+
+### 5. TEXT MINING AND NLP
+Using spaCy and NLTK on abstracts:
+- **Named Entity Recognition**: Extract locations, organizations, people
+- **Key phrase extraction**: Identify important multi-word expressions
+- **Sentiment analysis**: Analyze tone of abstracts (if applicable)
+- **Word embeddings**: Train Word2Vec model, find semantic relationships
+- **Concordance analysis**: Key terms in context (KWIC) for core concepts:
+  - "justice", "equity", "rights", "policy", "practice", "repertoire", "translanguaging"
+
+### 6. TEMPORAL ANALYSIS
+- Concept evolution over time (how terminology shifts)
+- Emerging vs declining keywords per time period
+- Burst detection for suddenly popular topics
+- Three-period comparative analysis (early, middle, recent)
+
+### 7. THEMATIC MAPPING
+- Strategic diagram (centrality vs density quadrant analysis)
+- Thematic evolution visualization
+- Sankey diagram of keyword flow between periods
+
+### 8. ADVANCED VISUALIZATIONS
+Create publication-ready figures:
+- Word clouds (overall and per-cluster)
+- Treemaps for hierarchical category visualization
+- Heatmaps for temporal keyword presence
+- Chord diagrams for collaborations
+- Geographic maps with collaboration flows
+- Alluvial/Sankey diagrams for thematic evolution
+
+### 9. OUTPUT REQUIREMENTS
+Save all outputs to `./outputs/`:
+```
+outputs/
+├── data/
+│   ├── cleaned_dataset.csv
+│   ├── cleaned_dataset.json
+│   └── network_edges/
+├── figures/
+│   ├── bibliometric/
+│   ├── networks/
+│   ├── topics/
+│   └── temporal/
+├── networks/
+│   ├── coauthorship.html (interactive)
+│   ├── keywords.html (interactive)
+│   └── cocitation.html (interactive)
+├── reports/
+│   ├── summary_statistics.md
+│   ├── top_authors.csv
+│   ├── top_journals.csv
+│   ├── keyword_frequency.csv
+│   └── topic_descriptions.csv
+└── models/
+    ├── lda_model/
+    └── word2vec_model/
+```
+
+### 10. TECHNICAL SPECIFICATIONS
+- Use Python 3.10+
+- Required libraries: pandas, numpy, networkx, pyvis, matplotlib, seaborn, plotly, wordcloud, gensim, spacy, nltk, scikit-learn, pyLDAvis
+- Create modular, well-documented code
+- Include progress indicators for long-running processes
+- Generate a Jupyter notebook version for interactive exploration
+
+### 11. SUMMARY REPORT
+Generate a markdown report summarizing:
+- Dataset overview (N papers, date range, sources)
+- Key findings from each analysis type
+- Top 10 lists (authors, journals, keywords, cited works)
+- Identified thematic clusters with interpretation
+- Research front identification
+- Gaps and emerging trends
+- Methodological notes
+
+## Execution
+Please proceed step by step:
+1. First, show me the data parsing code and confirm data structure
+2. Then proceed with each analysis module sequentially
+3. Provide interpretive comments on findings as you go
+4. Create a final integrated analysis notebook
+```
+
+---
+
+### Alternative Shorter Prompt (Essential Analyses)
+
+```markdown
+# Bibliometric Analysis: Multilingual Repertoires & Linguistic Justice
+
+Data: WoS plain text exports in `./data/` (Full Record and Cited References format)
+
+## Run these analyses:
+
+1. **Parse & Clean**: Load WoS files, create unified DataFrame, handle duplicates
+
+2. **Descriptive Stats**: Publication timeline, top 20 authors/journals/keywords, geographic distribution
+
+3. **Networks** (save as interactive HTML):
+   - Author co-authorship (node size = publications, edge weight = collaborations)
+   - Keyword co-occurrence (from DE and ID fields)
+   - Co-citation network (from CR field, threshold: cited 3+ times)
+
+4. **Topic Modeling**: LDA on abstracts, 5-15 topics, coherence optimization, pyLDAvis output
+
+5. **Text Analysis**: 
+   - Word frequency and TF-IDF on abstracts
+   - NER extraction (organizations, locations)
+   - Word2Vec for semantic similarity of key terms
+
+6. **Temporal**: Keyword trends by year, emerging terms detection
+
+7. **Outputs**:
+   - `./outputs/figures/` — all plots as PNG (300dpi)
+   - `./outputs/data/` — CSVs of all tables
+   - `./outputs/networks/` — interactive HTML networks
+   - `./outputs/report.md` — summary with key findings
+
+Use: pandas, networkx, pyvis, gensim, spacy, matplotlib, seaborn, wordcloud, pyLDAvis
+Create reusable functions and clear documentation.
+```
+
+---
+
+## Recommended Workflow Diagram
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                         RESEARCH WORKFLOW                            │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                      │
+│  ┌──────────────┐     ┌──────────────┐     ┌──────────────────────┐ │
+│  │   STEP 1     │     │   STEP 2     │     │       STEP 3         │ │
+│  │   Search     │────▶│   Export     │────▶│   Claude Code        │ │
+│  │   WoS        │     │   Data       │     │   Analysis           │ │
+│  └──────────────┘     └──────────────┘     └──────────────────────┘ │
+│        │                    │                       │               │
+│        ▼                    ▼                       ▼               │
+│  ┌──────────────┐     ┌──────────────┐     ┌──────────────────────┐ │
+│  │ • Run search │     │ • Plain text │     │ • Bibliometrics      │ │
+│  │   strings    │     │ • Full record│     │ • Network analysis   │ │
+│  │ • Apply      │     │   + cited    │     │ • Topic modeling     │ │
+│  │   filters    │     │   references │     │ • NLP/Text mining    │ │
+│  │ • Review     │     │ • Batch if   │     │ • Temporal analysis  │ │
+│  │   results    │     │   >500       │     │ • Visualizations     │ │
+│  └──────────────┘     └──────────────┘     └──────────────────────┘ │
+│                                                     │               │
+│                                                     ▼               │
+│                              ┌──────────────────────────────────┐   │
+│                              │          OUTPUTS                 │   │
+│                              ├──────────────────────────────────┤   │
+│                              │ • Interactive network graphs     │   │
+│                              │ • Topic model visualizations     │   │
+│                              │ • Publication trend charts       │   │
+│                              │ • Thematic cluster maps          │   │
+│                              │ • Summary statistics report      │   │
+│                              │ • Cleaned dataset (CSV/JSON)     │   │
+│                              └──────────────────────────────────┘   │
+│                                                                      │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Key Digital Humanities Methods Covered
+
+| Method Category | Specific Techniques | Output Type |
+|----------------|--------------------| ------------|
+| **Bibliometrics** | Citation analysis, Bradford's Law, Lotka's Law, h-index | Tables, charts |
+| **Network Analysis** | Centrality measures, community detection, graph visualization | Interactive HTML |
+| **Topic Modeling** | LDA, coherence optimization, dynamic topics | pyLDAvis, word lists |
+| **NLP** | NER, POS tagging, dependency parsing | Entity lists, patterns |
+| **Text Mining** | TF-IDF, word embeddings, concordance | Similarity scores, KWIC |
+| **Temporal Analysis** | Trend detection, burst analysis, periodization | Timeline visualizations |
+| **Semantic Analysis** | Word2Vec, semantic similarity | Vector spaces, clusters |
+
+Would you like me to refine any specific search string, add additional analysis types to the Claude Code prompt, or provide sample code for any particular analysis component?
